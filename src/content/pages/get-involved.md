@@ -33,7 +33,7 @@ Fix up donated bikes, help at bike rodeos and camps, greet shop customers, or le
 
 #### Become a member or donate
 
-Membership supports every program we run and gets you 10% off at the shop. You can also give in memory of someone.
+Membership supports every program we run and gets you 10% off at the shop. You can also [give in memory](/get-involved/in-memoriam) of someone.
 
 [Join or donate →](/get-involved/join-or-donate)
 

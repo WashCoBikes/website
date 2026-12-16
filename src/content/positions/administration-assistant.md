@@ -14,4 +14,4 @@ The Administration Assistant supports our Executive Director, Shop Manager, Boar
 
 This rewarding role is up to 32 hours a week. It calls for strong organizational and computer skills, marketing or PR experience, and a high level of integrity and responsibility.
 
-<!-- TODO: How do people apply? Add a contact or form link. -->
+**Please contact Joe at 503-975-4052 or [ed@washcobikes.org](mailto:ed@washcobikes.org) to schedule an interview.**

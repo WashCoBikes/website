@@ -44,6 +44,7 @@ collections:
           - { label: 'Link', name: href, widget: string, hint: 'A page path like /contact, or a full URL.' }
       - { label: 'Show shop hours', name: showHours, widget: boolean, default: false, hint: 'Shows the address, phone and hours card (from Site settings) beside the page text.' }
       - { label: 'Show service rates', name: showRates, widget: boolean, default: false, hint: 'Shows the service rates table (from Site settings) below the page text.' }
+      - { label: 'Show In Memoriam list', name: showMemoriam, widget: boolean, default: false, hint: 'Shows the In Memoriam tributes below the page text.' }
       - label: 'Sections'
         name: sections
         widget: list
@@ -71,6 +72,23 @@ collections:
       - { label: 'Photo', name: photo, widget: image, required: false, hint: 'Square headshot works best.' }
       - { label: 'Photo position', name: photoPosition, widget: string, required: false, hint: 'Optional. Which part of the photo to keep when it is cropped square, e.g. "left center" or "center top".' }
       - { label: 'Bio', name: body, widget: markdown, required: false }
+
+  - name: memoriam
+    label: In Memoriam
+    label_singular: Tribute
+    description: Supporters, board members, and volunteers we have lost. Shown on the In Memoriam page, newest first.
+    folder: src/content/memoriam
+    create: true
+    identifier_field: name
+    summary: '{{name}} ({{died}})'
+    fields:
+      - { label: 'Name', name: name, widget: string }
+      - { label: 'Year born', name: born, widget: number, value_type: int, required: false }
+      - { label: 'Year died', name: died, widget: number, value_type: int, hint: 'Tributes are listed newest first by this year.' }
+      - { label: 'Photo', name: photo, widget: image, required: false, hint: 'Square crop works best.' }
+      - { label: 'Photo position', name: photoPosition, widget: string, required: false, hint: 'Optional. Which part of the photo to keep when it is cropped square, e.g. "center top" for a tall photo with the face near the top.' }
+      - { label: 'Written by', name: attribution, widget: string, required: false, hint: 'Optional. For a tribute in someone''s own words, e.g. a family member.' }
+      - { label: 'Tribute', name: body, widget: markdown }
 
   - name: events
     label: Events

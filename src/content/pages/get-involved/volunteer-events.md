@@ -56,8 +56,6 @@ Help us reach more people on social media and online by planning, writing, or de
 
 Review public documents and plans and help us send feedback to local agencies about bike infrastructure and safety. See our [advocacy work](/programs/advocacy) or contact [John@washcobikes.org](mailto:John@washcobikes.org).
 
-<!-- TODO: Cleaning/repair and shop greeter used tkelley@gmail.com (a personal Gmail). Use a washcobikes.org address instead? Until then, they go through the application. -->
-
 <h2 id="groups">Group volunteering</h2>
 
 We welcome groups: coworkers, scout troops, faith communities, and school clubs. A bike-cleaning session makes a good team service project. Email [info@washcobikes.org](mailto:info@washcobikes.org) to set up a date.
@@ -69,10 +67,10 @@ We welcome groups: coworkers, scout troops, faith communities, and school clubs.
 * 2nd Wednesday of each month, 4–7 pm
 * 4th Tuesday of each month, 1–4 pm
 
-<!-- TODO: Forest Grove address? -->
+WashCo Bikes Warehouse:
+1940 Pacific Ave
+Forest Grove, OR 97116
 
 <h2 id="upcoming">Upcoming events</h2>
 
-<!-- TODO: All listed 2026 events (June–Sept) have passed. Add 2027 dates, or keep this placeholder until they're set. -->
-
-We'll post 2027 bike rodeos, repair clinics, and outreach events on the [Events](/events) page and our [Facebook page](https://www.facebook.com/WashCoBikes/).
+We'll post upcoming bike rodeos, repair clinics, and outreach events on the [Events](/events) page and our [Facebook page](https://www.facebook.com/WashCoBikes/).
