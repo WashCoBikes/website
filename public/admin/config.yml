@@ -45,6 +45,7 @@ collections:
       - { label: 'Show shop hours', name: showHours, widget: boolean, default: false, hint: 'Shows the address, phone and hours card (from Site settings) beside the page text.' }
       - { label: 'Show service rates', name: showRates, widget: boolean, default: false, hint: 'Shows the service rates table (from Site settings) below the page text.' }
       - { label: 'Show In Memoriam list', name: showMemoriam, widget: boolean, default: false, hint: 'Shows the In Memoriam tributes below the page text.' }
+      - { label: 'Show affiliates and partners', name: showAffiliates, widget: boolean, default: false, hint: 'Shows the Our Affiliates cards and Our Partners logos below the page text.' }
       - label: 'Sections'
         name: sections
         widget: list
@@ -73,6 +74,23 @@ collections:
       - { label: 'Photo position', name: photoPosition, widget: string, required: false, hint: 'Optional. Which part of the photo to keep when it is cropped square, e.g. "left center" or "center top".' }
       - { label: 'Bio', name: body, widget: markdown, required: false }
 
+  - name: affiliates
+    label: Affiliates & Partners
+    label_singular: Organization
+    description: Organizations on the Affiliates & Partners page. Affiliates get a card with a description; partners get a logo.
+    folder: src/content/affiliates
+    create: true
+    identifier_field: name
+    summary: '{{name}} ({{type}})'
+    sortable_fields: ['type', 'name', 'order']
+    fields:
+      - { label: 'Name', name: name, widget: string }
+      - { label: 'Type', name: type, widget: select, options: [{ label: 'Affiliate', value: affiliate }, { label: 'Partner', value: partner }], default: partner }
+      - { label: 'Website', name: url, widget: string, required: false, hint: 'Full address, starting with https://' }
+      - { label: 'Logo', name: logo, widget: image, required: false }
+      - { label: 'Order', name: order, widget: number, value_type: float, required: false, hint: 'Optional. Lower numbers come first; the rest are listed alphabetically.' }
+      - { label: 'Description', name: body, widget: markdown, required: false, hint: 'Shown on affiliate cards. Partners show only their logo.' }
+
   - name: memoriam
     label: In Memoriam
     label_singular: Tribute
@@ -96,6 +114,10 @@ collections:
     description: Community rides, camps, clinics, and rodeos.
     folder: src/content/events
     create: true
+    summary: "{{startDate | date('ddd, MMM D, YYYY', 'utc')}} — {{title}}"
+    sortable_fields:
+      fields: [startDate, title, location]
+      default: { field: startDate, direction: descending }
     fields:
       - { label: 'Event name', name: title, widget: string }
       - { label: 'Start date', name: startDate, widget: datetime, format: YYYY-MM-DD }
@@ -167,6 +189,22 @@ collections:
                   - { label: 'Service', name: service, widget: string }
                   - { label: 'Price', name: price, widget: string, hint: 'As it should appear, e.g. $12.00 or "from $40".' }
                   - { label: 'Note', name: note, widget: string, required: false }
+          - label: 'Ride resources'
+            name: rideResources
+            widget: object
+            hint: 'Shown at the top of the Events page.'
+            fields:
+              - { label: 'Heading', name: heading, widget: string }
+              - { label: 'Intro', name: intro, widget: string }
+              - label: 'Links'
+                name: links
+                widget: list
+                summary: '{{label}}'
+                fields:
+                  - { label: 'Label', name: label, widget: string }
+                  - { label: 'Link', name: url, widget: string }
+                  - { label: 'Note', name: note, widget: string, required: false, hint: 'Optional. Shown after the link.' }
+              - { label: 'Closing line', name: footer, widget: string, required: false, hint: 'info@washcobikes.org and "Contact Us" become links automatically.' }
           - label: 'Homepage hero'
             name: hero
             widget: object

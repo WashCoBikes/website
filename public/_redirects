@@ -45,8 +45,10 @@
 /washco_bikes_events/*                               /events                                   301
 
 # --- Resources
-/partners                                            /resources/partners                       301
-/ride_resources                                      /resources                                301
+/partners                                            /about/affiliates#partners                301
+/resources/partners                                  /about/affiliates#partners                301
+/ride_resources                                      /events#ride-resources                    301
+/resources                                           /events#ride-resources                    301
 
 # --- Contact
 /contact_us                                          /contact                                  301

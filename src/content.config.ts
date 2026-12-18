@@ -17,6 +17,7 @@ const pages = defineCollection({
       showHours: z.boolean().default(false),
       showRates: z.boolean().default(false),
       showMemoriam: z.boolean().default(false),
+      showAffiliates: z.boolean().default(false),
       sourceUrl: z.string().optional(),
       draft: z.boolean().default(false),
       sections: z
@@ -43,6 +44,19 @@ const staff = defineCollection({
       photoPosition: z.string().optional(),
       order: z.number().optional(),
     }),
+});
+
+// Affiliates (cards with a description) and partners (logo grid), shown on
+// pages with showAffiliates. Sorted by order, then name.
+const affiliates = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/affiliates' }),
+  schema: z.object({
+    name: z.string(),
+    type: z.enum(['affiliate', 'partner']),
+    url: z.string().url().optional(),
+    logo: z.string().startsWith('/images/').optional(),
+    order: z.number().optional(),
+  }),
 });
 
 // In Memoriam tributes, listed newest first on pages with showMemoriam.
@@ -80,4 +94,4 @@ const positions = defineCollection({
   }),
 });
 
-export const collections = { pages, staff, memoriam, events, positions };
+export const collections = { pages, staff, memoriam, affiliates, events, positions };
