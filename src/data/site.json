@@ -16,13 +16,41 @@
   "hours": {
     "note": "Hours effective September 18, 2026",
     "days": [
-      { "day": "Monday", "open": "10:00 AM", "close": "5:00 PM" },
-      { "day": "Tuesday", "open": "10:00 AM", "close": "5:00 PM" },
-      { "day": "Wednesday", "open": "10:00 AM", "close": "5:00 PM" },
-      { "day": "Thursday", "open": "10:00 AM", "close": "5:00 PM" },
-      { "day": "Friday", "open": "10:00 AM", "close": "5:00 PM" },
-      { "day": "Saturday", "open": "10:00 AM", "close": "5:00 PM" },
-      { "day": "Sunday", "open": "closed", "close": "" }
+      {
+        "day": "Monday",
+        "open": "10:00 AM",
+        "close": "5:00 PM"
+      },
+      {
+        "day": "Tuesday",
+        "open": "10:00 AM",
+        "close": "5:00 PM"
+      },
+      {
+        "day": "Wednesday",
+        "open": "10:00 AM",
+        "close": "5:00 PM"
+      },
+      {
+        "day": "Thursday",
+        "open": "10:00 AM",
+        "close": "5:00 PM"
+      },
+      {
+        "day": "Friday",
+        "open": "10:00 AM",
+        "close": "5:00 PM"
+      },
+      {
+        "day": "Saturday",
+        "open": "10:00 AM",
+        "close": "5:00 PM"
+      },
+      {
+        "day": "Sunday",
+        "open": "closed",
+        "close": ""
+      }
     ]
   },
   "rates": {
@@ -31,12 +59,36 @@
       "Please call for an appointment on all service work."
     ],
     "items": [
-      { "service": "Fix a flat", "price": "$12.00", "note": "Does not need an appointment, but there may be a wait time." },
-      { "service": "Safety check", "price": "$50.00", "note": "" },
-      { "service": "Tune-up", "price": "$135.00", "note": "" },
-      { "service": "Derailleur adjustment (both)", "price": "$30.00", "note": "" },
-      { "service": "Wheel true", "price": "$40.00", "note": "" },
-      { "service": "Bike build", "price": "$100.00", "note": "" }
+      {
+        "service": "Fix a flat",
+        "price": "$12.00",
+        "note": "Does not need an appointment, but there may be a wait time."
+      },
+      {
+        "service": "Safety check",
+        "price": "$50.00",
+        "note": ""
+      },
+      {
+        "service": "Tune-up",
+        "price": "$135.00",
+        "note": ""
+      },
+      {
+        "service": "Derailleur adjustment (both)",
+        "price": "$30.00",
+        "note": ""
+      },
+      {
+        "service": "Wheel true",
+        "price": "$40.00",
+        "note": ""
+      },
+      {
+        "service": "Bike build",
+        "price": "$100.00",
+        "note": ""
+      }
     ]
   },
   "social": {
@@ -47,12 +99,14 @@
     "heading": "WashCo Bikes",
     "body": "We make bicyclists and bicycling better in Washington County through education, encouragement, and advocacy.",
     "image": "/images/TdP_riders.jpg",
-    "cta": { "label": "DONATE", "href": "/get-involved/join-or-donate" }
+    "cta": {
+      "label": "DONATE",
+      "href": "/get-involved/join-or-donate"
+    }
   },
   "promo": {
     "heading": "Adopt-a-Bike 2026",
-    "details": [
-    ],
+    "details": [],
     "body": "Support our annual giving campaign.  As little as $150 allows us to give a child their own bike, helmet, and lock.",
     "cta": {
       "label": "Support Adopt-a-Bike",

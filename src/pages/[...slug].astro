@@ -8,6 +8,8 @@ import Hero from '../components/Hero.astro';
 import HoursWidget from '../components/HoursWidget.astro';
 import RatesWidget from '../components/RatesWidget.astro';
 import ContactForm from '../components/ContactForm.astro';
+import MemoriamList from '../components/MemoriamList.astro';
+import AffiliatesList from '../components/AffiliatesList.astro';
 import site from '../data/site.json';
 import { generatedChildren } from '../lib/nav';
 
@@ -51,7 +53,7 @@ const sections = page.data.sections ?? [];
 const navSections =
   sections.length > 1 ? sections.map(({ id, label }) => ({ id, label })) : [];
 
-const { heroImage, heroImageAlt, heroActions, showHours, showRates, description } = page.data;
+const { heroImage, heroImageAlt, heroActions, showHours, showRates, showMemoriam, showAffiliates, description } = page.data;
 const tel = `tel:+1${site.phone.replace(/[^0-9]/g, '')}`;
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`,
@@ -93,6 +95,8 @@ const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIC
           <Content />
         </ContentWithStaff>
         {showRates && <RatesWidget />}
+        {showMemoriam && <MemoriamList />}
+        {showAffiliates && <AffiliatesList />}
         {slug === 'contact' && <ContactForm />}
       </div>
       {showHours && (

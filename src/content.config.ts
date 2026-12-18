@@ -16,6 +16,8 @@ const pages = defineCollection({
       heroActions: z.array(z.object({ label: z.string(), href: z.string() })).optional(),
       showHours: z.boolean().default(false),
       showRates: z.boolean().default(false),
+      showMemoriam: z.boolean().default(false),
+      showAffiliates: z.boolean().default(false),
       sourceUrl: z.string().optional(),
       draft: z.boolean().default(false),
       sections: z
@@ -44,6 +46,34 @@ const staff = defineCollection({
     }),
 });
 
+// Affiliates (cards with a description) and partners (logo grid), shown on
+// pages with showAffiliates. Sorted by order, then name.
+const affiliates = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/affiliates' }),
+  schema: z.object({
+    name: z.string(),
+    type: z.enum(['affiliate', 'partner']),
+    url: z.string().url().optional(),
+    logo: z.string().startsWith('/images/').optional(),
+    order: z.number().optional(),
+  }),
+});
+
+// In Memoriam tributes, listed newest first on pages with showMemoriam.
+const memoriam = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/memoriam' }),
+  schema: z.object({
+    name: z.string(),
+    born: z.number().int().optional(),
+    died: z.number().int(),
+    photo: z.string().startsWith('/images/').optional(),
+    // CSS object-position for the square crop, e.g. "center top".
+    photoPosition: z.string().optional(),
+    // Who wrote the tribute, if it's in someone's own words.
+    attribution: z.string().optional(),
+  }),
+});
+
 const events = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/events' }),
   schema: z.object({
@@ -64,4 +94,4 @@ const positions = defineCollection({
   }),
 });
 
-export const collections = { pages, staff, events, positions };
+export const collections = { pages, staff, memoriam, affiliates, events, positions };
