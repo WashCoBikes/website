@@ -117,33 +117,5 @@
     "heading": "Want to stay in the know?",
     "body": "Sign up for our monthly newsletter.",
     "action": "https://oi.vresp.com?fid=d017d0f7ff"
-  },
-  "rideResources": {
-    "heading": "Ride resources",
-    "intro": "Looking for great places to ride around Washington County? Check out these resources.",
-    "links": [
-      {
-        "label": "Cycling in the Tualatin Valley",
-        "url": "https://tualatinvalley.org/cycling-in-the-tualatin-valley"
-      },
-      {
-        "label": "Washington County Cycling Bike / Hike / Stroll",
-        "url": "https://www.co.washington.or.us/LUT/BikeHikeRollStroll/resources.cfm"
-      },
-      {
-        "label": "Metro Interactive Bike Map and Getting There",
-        "url": "https://www.oregonmetro.gov/tools-living/getting-around"
-      },
-      {
-        "label": "Beaverton City Maps",
-        "url": "https://www.beavertonoregon.gov/596/Printable-Maps"
-      },
-      {
-        "label": "RideWithGPS",
-        "url": "https://ridewithgps.com",
-        "note": "use this site to search for rides right out your front door, also an app for your mobile phone for navigating on your chosen route"
-      }
-    ],
-    "footer": "Don't see your favorite resource listed here? Send us an email at info@washcobikes.org or use the Contact Us form to share your suggestions."
   }
 }

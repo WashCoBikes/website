@@ -37,7 +37,7 @@
 /support_us/in_memoriam                              /get-involved/in-memoriam                 301
 /support_us/big_wheelies                             /get-involved/big-wheelies                301
 /support_us/more_ways_to_support                     /get-involved/more-ways-to-support        301
-/support_us/more_ways_to_support/our_stories         /get-involved/more-ways-to-support#our-stories 301
+/support_us/more_ways_to_support/our_stories         /get-involved/more-ways-to-support 301
 /support_us/more_ways_to_support/contact             /contact                                  301
 
 # --- Events
@@ -47,8 +47,8 @@
 # --- Resources
 /partners                                            /about/affiliates#partners                301
 /resources/partners                                  /about/affiliates#partners                301
-/ride_resources                                      /events#ride-resources                    301
-/resources                                           /events#ride-resources                    301
+/ride_resources                                      /events                                   301
+/resources                                           /events                                   301
 
 # --- Contact
 /contact_us                                          /contact                                  301

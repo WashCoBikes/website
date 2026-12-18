@@ -1,14 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import site from '../data/site.json';
-
-const rides = site.rideResources;
-// Link the email address and "Contact Us" in the closing line.
-const footerHtml = (rides.footer ?? '')
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  .replace(site.email, `<a href="mailto:${site.email}">${site.email}</a>`)
-  .replace('Contact Us', '<a href="/contact">Contact Us</a>');
 
 const events = (await getCollection('events')).sort(
   (a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf(),
@@ -33,20 +25,6 @@ function formatDate(d: Date): string {
       </p>
     </header>
 
-    {rides?.links?.length > 0 && (
-      <section class="ride-resources card" id="ride-resources" aria-labelledby="ride-resources-heading">
-        <h2 id="ride-resources-heading">{rides.heading}</h2>
-        {rides.intro && <p>{rides.intro}</p>}
-        <ul>
-          {rides.links.map((l) => (
-            <li><a href={l.url}>{l.label}</a>{l.note && <span class="ride-note"> — {l.note}</span>}</li>
-          ))}
-        </ul>
-        {footerHtml && <p class="ride-footer" set:html={footerHtml} />}
-      </section>
-    )}
-
-    <h2 class="events-heading">Our events</h2>
     <ul class="event-list">
       {events.map(async (e) => {
         const { Content } = await render(e);
@@ -70,15 +48,6 @@ function formatDate(d: Date): string {
 <style>
   .events-page { padding: 2rem var(--gutter) 3rem; }
   .lede { color: var(--text-soft); max-width: 46rem; }
-  .ride-resources { max-width: 46rem; margin-top: 1.25rem; }
-  .ride-resources h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
-  .ride-resources p { margin: 0 0 0.5rem; }
-  .ride-resources ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
-  .ride-resources li { margin: 0.2rem 0; }
-  .ride-note { color: var(--text-soft); }
-  .ride-footer { font-size: 0.9rem; color: var(--text-soft); margin: 0; }
-  .ride-resources:hover { transform: none; }
-  .events-heading { margin: 2rem 0 0; font-size: 1.4rem; }
   .event-list {
     list-style: none;
     margin: 1.5rem 0 0;

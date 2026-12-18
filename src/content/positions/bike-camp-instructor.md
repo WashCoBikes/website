@@ -41,6 +41,6 @@ Ready to ride? Apply today!
 
 Apply on-line at:
 
-[Bike Camp Instructor Application]<https://washcobikes.wufoo.com/forms/p45py9v0sl3rpr/>
+[Bike Camp Instructor Application](https://washcobikes.wufoo.com/forms/p45py9v0sl3rpr/)
 
 Questions? [camps@washcobikes.org](mailto:camps@washcobikes.org)

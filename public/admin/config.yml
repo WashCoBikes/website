@@ -189,22 +189,6 @@ collections:
                   - { label: 'Service', name: service, widget: string }
                   - { label: 'Price', name: price, widget: string, hint: 'As it should appear, e.g. $12.00 or "from $40".' }
                   - { label: 'Note', name: note, widget: string, required: false }
-          - label: 'Ride resources'
-            name: rideResources
-            widget: object
-            hint: 'Shown at the top of the Events page.'
-            fields:
-              - { label: 'Heading', name: heading, widget: string }
-              - { label: 'Intro', name: intro, widget: string }
-              - label: 'Links'
-                name: links
-                widget: list
-                summary: '{{label}}'
-                fields:
-                  - { label: 'Label', name: label, widget: string }
-                  - { label: 'Link', name: url, widget: string }
-                  - { label: 'Note', name: note, widget: string, required: false, hint: 'Optional. Shown after the link.' }
-              - { label: 'Closing line', name: footer, widget: string, required: false, hint: 'info@washcobikes.org and "Contact Us" become links automatically.' }
           - label: 'Homepage hero'
             name: hero
             widget: object
