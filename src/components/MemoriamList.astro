@@ -1,0 +1,65 @@
+---
+// In Memoriam tributes from src/content/memoriam/, newest first.
+// Shown below the page text on pages with `showMemoriam: true`.
+import { getCollection, render } from 'astro:content';
+
+const people = (await getCollection('memoriam')).sort(
+  (a, b) => b.data.died - a.data.died || a.data.name.localeCompare(b.data.name),
+);
+const entries = await Promise.all(
+  people.map(async (p) => ({ ...p.data, Content: (await render(p)).Content })),
+);
+---
+
+<div class="memoriam-list">
+  {entries.map(({ name, born, died, photo, photoPosition, attribution, Content }) => (
+    <article class:list={['memoriam-card', { 'memoriam-card--no-photo': !photo }]}>
+      {photo && <img src={photo} alt={name} class="memoriam-photo" style={photoPosition ? `object-position: ${photoPosition}` : undefined} loading="lazy" />}
+      <div class="memoriam-text">
+        <h3>{name}</h3>
+        <p class="memoriam-years">{born ? `${born}–${died}` : died}</p>
+        <Content />
+        {attribution && <p class="memoriam-attribution">— {attribution}</p>}
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .memoriam-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .memoriam-card {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .memoriam-card--no-photo { grid-template-columns: 1fr; }
+  .memoriam-photo {
+    width: 8rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin: 0;
+  }
+  .memoriam-text h3 { margin: 0 0 0.1rem; font-size: 1.15rem; }
+  .memoriam-years {
+    margin: 0 0 0.6rem;
+    color: var(--gold-700);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    font-family: var(--font-display);
+  }
+  .memoriam-text :global(p) { margin: 0 0 0.6rem; }
+  .memoriam-text :global(:last-child) { margin-bottom: 0; }
+  .memoriam-attribution { font-style: italic; color: var(--text-soft); }
+  @media (max-width: 520px) {
+    .memoriam-card { grid-template-columns: 1fr; }
+    .memoriam-photo { width: 100%; max-width: 14rem; }
+  }
+</style>

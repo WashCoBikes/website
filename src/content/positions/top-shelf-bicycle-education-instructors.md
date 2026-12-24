@@ -1,8 +1,10 @@
 ---
 title: "Top Shelf Bicycle Education Instructors Needed!"
 type: paid
-active: true
+active: false
 ---
+
+<!-- Hidden: this 2020 posting describes COVID rules and a "Beginning November 5" launch. Rewrite before turning it back on. -->
 
 We're creating a corral of paid instructors to teach our year 'round menu of classes and clinics at Hillsboro Stadium (with plans to bring bike safety education and Skills Town to more sites across the Metro Area.)
 
